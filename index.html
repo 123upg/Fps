@@ -1006,9 +1006,8 @@ let ren;try{ren=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-pe
 const cv=ren.domElement;
 const LO=matchMedia('(pointer:coarse)').matches;
 ren.setPixelRatio(Math.min(devicePixelRatio||1,LO?1.75:2));
-ren.outputEncoding=THREE.sRGBEncoding;
 ren.toneMapping=THREE.ACESFilmicToneMapping;
-ren.toneMappingExposure=0.95;
+ren.toneMappingExposure=0.82;
 ren.shadowMap.enabled=true;
 ren.shadowMap.type=THREE.PCFSoftShadowMap;
 $('app').insertBefore(cv,$('app').firstChild);
@@ -1019,10 +1018,10 @@ const rz=()=>{
 };
 addEventListener('resize',rz);rz();
 
-const hemiLight=new THREE.HemisphereLight(0x8892a4,0x333a46,0.72);
+const hemiLight=new THREE.HemisphereLight(0x6b7588,0x252a34,0.62);
 sc.add(hemiLight);
 
-const dl=new THREE.DirectionalLight(0xfff4e0,0.68);
+const dl=new THREE.DirectionalLight(0xffe8c8,0.58);
 dl.position.set(28,34,20);
 dl.target.position.set(14,0,14);
 sc.add(dl,dl.target);
@@ -1035,7 +1034,7 @@ dl.shadow.camera.updateProjectionMatrix();
 dl.shadow.bias=-.00025;
 dl.shadow.normalBias=.02;
 
-const rimLight=new THREE.DirectionalLight(0x7c8ca6,.3);
+const rimLight=new THREE.DirectionalLight(0x62728a,.24);
 rimLight.position.set(-32,22,-28);
 sc.add(rimLight);
 
@@ -1046,8 +1045,8 @@ cam.add(fL);
 const world=new THREE.Group();
 sc.add(world);
 
-sc.background=new THREE.Color(0x3a404a);
-sc.fog=new THREE.FogExp2(0x3a404a,.0055);
+sc.background=new THREE.Color(0x282d36);
+sc.fog=new THREE.FogExp2(0x282d36,.0055);
 
 const pl={x:8,y:0,z:8,vy:0,yaw:-2.36,pit:0,hp:100,og:1,dead:0,dt:0,inv:0};
 function syncShadowFrustumToPlayer(){
@@ -1067,27 +1066,27 @@ function addWorldMesh(mat,geo,pos,rot,castShadow=true,receiveShadow=true,boxRef=
   return m;
 }
 
-const floorMat=new THREE.MeshStandardMaterial({color:0x4b5260,roughness:.9,metalness:.03});
+const floorMat=new THREE.MeshStandardMaterial({color:0x3b414c,roughness:.92,metalness:.03});
 const flr=new THREE.Mesh(new THREE.PlaneGeometry(ARENA_W,ARENA_D),floorMat);
 flr.rotation.x=-Math.PI/2;flr.position.set(ARENA_W/2,0,ARENA_D/2);flr.receiveShadow=true;flr.userData.box={kind:'concrete'};world.add(flr);
 
-const wallMat=new THREE.MeshStandardMaterial({color:0x535c6b,roughness:.9,metalness:.03});
-const pillarMat=new THREE.MeshStandardMaterial({color:0x474f5e,roughness:.92,metalness:.03});
-const crateMat=new THREE.MeshStandardMaterial({color:0x8a582c,roughness:.86,metalness:.04});
-const crateTrimMat=new THREE.MeshStandardMaterial({color:0x633c1b,roughness:.86,metalness:.06});
-const crateCornerMat=new THREE.MeshStandardMaterial({color:0x2f3642,roughness:.58,metalness:.48});
-const deckMat=new THREE.MeshStandardMaterial({color:0x4e5766,roughness:.88,metalness:.04});
-const rampMat=new THREE.MeshStandardMaterial({color:0x434b59,roughness:.92,metalness:.03,side:THREE.DoubleSide});
-const railMat=new THREE.MeshStandardMaterial({color:0x667082,roughness:.66,metalness:.22});
-const steelTrimMat=new THREE.MeshStandardMaterial({color:0x323845,roughness:.68,metalness:.25});
-const laneMat=new THREE.MeshBasicMaterial({color:0xff7a2f,transparent:true,opacity:.28});
-const emissiveCeilingBarMat=new THREE.MeshBasicMaterial({color:0xe0f2fe});
-const emissiveRailStripMat=new THREE.MeshBasicMaterial({color:0x38bdf8});
+const wallMat=new THREE.MeshStandardMaterial({color:0x434b59,roughness:.92,metalness:.03});
+const pillarMat=new THREE.MeshStandardMaterial({color:0x383f4c,roughness:.92,metalness:.03});
+const crateMat=new THREE.MeshStandardMaterial({color:0x6e4522,roughness:.88,metalness:.04});
+const crateTrimMat=new THREE.MeshStandardMaterial({color:0x4d2e14,roughness:.88,metalness:.06});
+const crateCornerMat=new THREE.MeshStandardMaterial({color:0x242a34,roughness:.62,metalness:.42});
+const deckMat=new THREE.MeshStandardMaterial({color:0x3f4754,roughness:.9,metalness:.04});
+const rampMat=new THREE.MeshStandardMaterial({color:0x363d49,roughness:.92,metalness:.03,side:THREE.DoubleSide});
+const railMat=new THREE.MeshStandardMaterial({color:0x525b6b,roughness:.68,metalness:.22});
+const steelTrimMat=new THREE.MeshStandardMaterial({color:0x262b35,roughness:.7,metalness:.25});
+const laneMat=new THREE.MeshBasicMaterial({color:0xff7a2f,transparent:true,opacity:.24});
+const emissiveCeilingBarMat=new THREE.MeshBasicMaterial({color:0x93c5fd});
+const emissiveRailStripMat=new THREE.MeshBasicMaterial({color:0x0284c7});
 
 addWorldMesh(laneMat,new THREE.PlaneGeometry(.34,ARENA_D-8),[ARENA_W/2,.015,ARENA_D/2],[-Math.PI/2,0,0],false,false);
 addWorldMesh(laneMat,new THREE.PlaneGeometry(ARENA_W-8,.34),[ARENA_W/2,.015,ARENA_D/2],[-Math.PI/2,0,0],false,false);
 
-const midRing=new THREE.Mesh(new THREE.RingGeometry(6.2,6.8,36),new THREE.MeshBasicMaterial({color:0xff7a2f,transparent:true,opacity:.3,side:2}));
+const midRing=new THREE.Mesh(new THREE.RingGeometry(6.2,6.8,36),new THREE.MeshBasicMaterial({color:0xff7a2f,transparent:true,opacity:.26,side:2}));
 midRing.rotation.x=-Math.PI/2;midRing.position.set(ARENA_W/2,.02,ARENA_D/2);world.add(midRing);
 
 for(let z=14;z<=70;z+=14){
@@ -1100,15 +1099,15 @@ const containerFrameMatCache={};
 function getContainerMat(hex){
   const k=hex||0x3f5e46;
   if(!containerMatCache[k]){
-    containerMatCache[k]=new THREE.MeshStandardMaterial({color:k,roughness:.7,metalness:.26});
+    containerMatCache[k]=new THREE.MeshStandardMaterial({color:new THREE.Color(k).multiplyScalar(.82),roughness:.74,metalness:.22});
   }
   return containerMatCache[k];
 }
 function getContainerFrameMat(hex){
   const k=hex||0x3f5e46;
   if(!containerFrameMatCache[k]){
-    const c=new THREE.Color(k).multiplyScalar(.72);
-    containerFrameMatCache[k]=new THREE.MeshStandardMaterial({color:c,roughness:.56,metalness:.5});
+    const c=new THREE.Color(k).multiplyScalar(.58);
+    containerFrameMatCache[k]=new THREE.MeshStandardMaterial({color:c,roughness:.6,metalness:.45});
   }
   return containerFrameMatCache[k];
 }
@@ -3026,248 +3025,6 @@ applySavedLayout();
 
 $('rotBtn').onclick=async()=>{aud();await enterLandscapeMode()};
 addEventListener('beforeunload',()=>{if(isHost&&roomCode)removeRoomFromHub(roomCode)});
-
-(function(){
-'use strict';
-const TS={ctx:null,bus:null,rev:null,nb:null};
-
-function tsInit(){
-  const a=aud();if(!a)return false;
-  if(TS.ctx===a)return true;
-  TS.ctx=a;
-  const nb=a.createBuffer(1,a.sampleRate,a.sampleRate),d=nb.getChannelData(0);
-  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-  TS.nb=nb;
-  const comp=a.createDynamicsCompressor();
-  comp.threshold.value=-14;comp.knee.value=18;comp.ratio.value=4.5;comp.attack.value=.003;comp.release.value=.16;
-  const master=a.createGain();master.gain.value=.92;
-  comp.connect(master);master.connect(a.destination);
-  TS.bus=comp;
-
-  const rLen=Math.floor(a.sampleRate*.75),rb=a.createBuffer(2,rLen,a.sampleRate);
-  for(let ch0=0;ch0<2;ch0++){
-    const rd=rb.getChannelData(ch0);
-    for(let i=0;i<rLen;i++){
-      const t=i/rLen;
-      const early=i<a.sampleRate*.045?Math.sin(i*1.7)*.22:0;
-      rd[i]=((Math.random()*2-1)*Math.pow(1-t,2.7)+early)*.35;
-    }
-  }
-  const conv=a.createConvolver();conv.buffer=rb;
-  const wet=a.createGain();wet.gain.value=.24;
-  conv.connect(wet);wet.connect(comp);
-  TS.rev=conv;
-  return true;
-}
-
-function out(node,a,pos,revAmt=.22,distScale=1){
-  let distAtten=1,pan=0;
-  if(pos){
-    const dx=pos.x-pl.x,dy=pos.y-(pl.y+1.5),dz=pos.z-pl.z;
-    const dist=Math.hypot(dx,dy,dz);
-    distAtten=1/(1+(dist*dist)/Math.pow(18*distScale,2));
-    if(distAtten<.015)return;
-    const rx=Math.cos(pl.yaw),rz=-Math.sin(pl.yaw);
-    pan=Math.max(-1,Math.min(1,((dx*rx+dz*rz)/Math.max(1,dist))*.92));
-  }
-  const dg=a.createGain();dg.gain.value=distAtten;
-  node.connect(dg);
-  if(a.createStereoPanner){
-    const sp=a.createStereoPanner();sp.pan.value=pan;
-    dg.connect(sp);sp.connect(TS.bus);
-  }else dg.connect(TS.bus);
-  if(TS.rev&&revAmt>0){
-    const rg=a.createGain();rg.gain.value=revAmt*distAtten;
-    dg.connect(TS.rev);
-  }
-}
-
-function playGunshot(v=1,w=0,pos=null){
-  if(!tsInit())return;
-  const a=TS.ctx,now=a.currentTime,vol=Math.max(.02,Math.min(1.5,v));
-  const punch=(w===1)?1.45:(w===2)?1.55:(w===3)?.85:1.08;
-  const crack=(w===1)?1.15:(w===2)?1.35:(w===3)?.95:1.1;
-
-  const sub=a.createOscillator(),subG=a.createGain();
-  sub.type='sine';
-  const fStart=(w===1)?128:(w===2)?136:(w===3)?175:152;
-  sub.frequency.setValueAtTime(fStart,now);
-  sub.frequency.exponentialRampToValueAtTime(34,now+(w===1?.24:.17));
-  subG.gain.setValueAtTime(.55*vol*punch,now);
-  subG.gain.exponentialRampToValueAtTime(.001,now+(w===1?.25:.18));
-  sub.connect(subG);out(subG,a,pos,.28,1.35);
-  sub.start(now);sub.stop(now+(w===1?.26:.19));
-
-  const body=a.createOscillator(),bodyG=a.createGain(),bodyF=a.createBiquadFilter();
-  body.type='sawtooth';
-  body.frequency.setValueAtTime((w===2)?240:(w===1)?190:220,now);
-  body.frequency.exponentialRampToValueAtTime(48,now+.11);
-  bodyF.type='lowpass';bodyF.frequency.setValueAtTime(1400,now);bodyF.frequency.exponentialRampToValueAtTime(220,now+.12);
-  bodyG.gain.setValueAtTime(.24*vol*punch,now);
-  bodyG.gain.exponentialRampToValueAtTime(.001,now+.13);
-  body.connect(bodyF);bodyF.connect(bodyG);out(bodyG,a,pos,.22,1.25);
-  body.start(now);body.stop(now+.14);
-
-  const nLen=Math.floor(a.sampleRate*(w===1?.32:(w===2?.36:.2)));
-  const nb=a.createBuffer(1,nLen,a.sampleRate),nd=nb.getChannelData(0);
-  for(let i=0;i<nLen;i++){
-    const t=i/nLen;
-    nd[i]=(Math.random()*2-1)*Math.pow(1-t,w===1?1.8:2.4);
-  }
-  const ns=a.createBufferSource();ns.buffer=nb;
-  const bp=a.createBiquadFilter();bp.type='bandpass';
-  bp.frequency.setValueAtTime((w===2)?2600:(w===1)?1450:1950,now);
-  bp.frequency.exponentialRampToValueAtTime(620,now+nLen/a.sampleRate);
-  bp.Q.value=.85;
-  const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=260;
-  const ng=a.createGain();
-  ng.gain.setValueAtTime(.62*vol*crack,now);
-  ng.gain.exponentialRampToValueAtTime(.001,now+nLen/a.sampleRate);
-  ns.connect(hp);hp.connect(bp);bp.connect(ng);out(ng,a,pos,.34,1.4);
-  ns.start(now);ns.stop(now+nLen/a.sampleRate);
-}
-
-function playStep(pos=null){
-  if(!tsInit())return;
-  const a=TS.ctx,now=a.currentTime;
-  const ns=a.createBufferSource();ns.buffer=TS.nb;
-  const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(520+Math.random()*160,now);lp.frequency.exponentialRampToValueAtTime(160,now+.065);
-  const g=a.createGain();g.gain.setValueAtTime(.14,now);g.gain.exponentialRampToValueAtTime(.001,now+.07);
-  ns.connect(lp);lp.connect(g);out(g,a,pos,.16,.75);
-  ns.start(now);ns.stop(now+.075);
-
-  const th=a.createOscillator(),thG=a.createGain();
-  th.type='sine';th.frequency.setValueAtTime(115+Math.random()*25,now);th.frequency.exponentialRampToValueAtTime(42,now+.06);
-  thG.gain.setValueAtTime(.12,now);thG.gain.exponentialRampToValueAtTime(.001,now+.065);
-  th.connect(thG);out(thG,a,pos,.12,.75);
-  th.start(now);th.stop(now+.07);
-}
-
-function playJump(pos=null){
-  if(!tsInit())return;
-  const a=TS.ctx,now=a.currentTime;
-  const o=a.createOscillator(),g=a.createGain();
-  o.type='sine';o.frequency.setValueAtTime(155,now);o.frequency.exponentialRampToValueAtTime(340,now+.13);
-  g.gain.setValueAtTime(.16,now);g.gain.exponentialRampToValueAtTime(.001,now+.14);
-  o.connect(g);out(g,a,pos,.12,.85);o.start(now);o.stop(now+.15);
-}
-
-function playLand(pos=null){
-  if(!tsInit())return;
-  const a=TS.ctx,now=a.currentTime;
-  const o=a.createOscillator(),g=a.createGain();
-  o.type='triangle';o.frequency.setValueAtTime(135,now);o.frequency.exponentialRampToValueAtTime(36,now+.14);
-  g.gain.setValueAtTime(.28,now);g.gain.exponentialRampToValueAtTime(.001,now+.15);
-  o.connect(g);out(g,a,pos,.22,.9);o.start(now);o.stop(now+.16);
-
-  const ns=a.createBufferSource();ns.buffer=TS.nb;
-  const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(480,now);lp.frequency.exponentialRampToValueAtTime(120,now+.12);
-  const ng=a.createGain();ng.gain.setValueAtTime(.2,now);ng.gain.exponentialRampToValueAtTime(.001,now+.13);
-  ns.connect(lp);lp.connect(ng);out(ng,a,pos,.2,.9);ns.start(now);ns.stop(now+.14);
-}
-
-function playHit(crit=false){
-  if(!tsInit())return;
-  const a=TS.ctx,now=a.currentTime;
-  const o=a.createOscillator(),g=a.createGain();
-  o.type=crit?'sawtooth':'triangle';
-  o.frequency.setValueAtTime(crit?1580:1040,now);
-  o.frequency.exponentialRampToValueAtTime(crit?2100:680,now+.055);
-  g.gain.setValueAtTime(crit?.22:.16,now);g.gain.exponentialRampToValueAtTime(.001,now+.06);
-  o.connect(g);out(g,a,null,0,1);o.start(now);o.stop(now+.065);
-}
-
-function playKill(){
-  if(!tsInit())return;
-  const a=TS.ctx,now=a.currentTime;
-  [440,660].forEach((f,i)=>{
-    const o=a.createOscillator(),g=a.createGain(),t0=now+i*.055;
-    o.type='triangle';o.frequency.setValueAtTime(f,t0);o.frequency.exponentialRampToValueAtTime(f*1.25,t0+.11);
-    g.gain.setValueAtTime(.18,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.12);
-    o.connect(g);out(g,a,null,.18,1);o.start(t0);o.stop(t0+.13);
-  });
-}
-
-function playHurt(){
-  if(!tsInit())return;
-  const a=TS.ctx,now=a.currentTime;
-  const o=a.createOscillator(),g=a.createGain();
-  o.type='sawtooth';o.frequency.setValueAtTime(150,now);o.frequency.exponentialRampToValueAtTime(46,now+.18);
-  const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=620;
-  g.gain.setValueAtTime(.28,now);g.gain.exponentialRampToValueAtTime(.001,now+.19);
-  o.connect(lp);lp.connect(g);out(g,a,null,.1,1);o.start(now);o.stop(now+.2);
-}
-
-function playReload(){
-  if(!tsInit())return;
-  const a=TS.ctx,now=a.currentTime;
-  [[0,620,380,.06],[.28,460,720,.05],[.62,840,520,.07]].forEach(([dt,f1,f2,dur])=>{
-    const o=a.createOscillator(),g=a.createGain(),t0=now+dt;
-    o.type='square';o.frequency.setValueAtTime(f1,t0);o.frequency.exponentialRampToValueAtTime(f2,t0+dur);
-    const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1600;
-    g.gain.setValueAtTime(.07,t0);g.gain.exponentialRampToValueAtTime(.001,t0+dur+.01);
-    o.connect(bp);bp.connect(g);out(g,a,null,0,1);o.start(t0);o.stop(t0+dur+.02);
-  });
-}
-
-function playKnifeSwing(pos=null){
-  if(!tsInit())return;
-  const a=TS.ctx,now=a.currentTime;
-  const ns=a.createBufferSource();ns.buffer=TS.nb;
-  const bp=a.createBiquadFilter();bp.type='bandpass';bp.Q.value=3.2;
-  bp.frequency.setValueAtTime(750,now);bp.frequency.exponentialRampToValueAtTime(2400,now+.08);bp.frequency.exponentialRampToValueAtTime(900,now+.15);
-  const g=a.createGain();g.gain.setValueAtTime(.24,now);g.gain.exponentialRampToValueAtTime(.001,now+.16);
-  ns.connect(bp);bp.connect(g);out(g,a,pos,.15,.85);ns.start(now);ns.stop(now+.17);
-}
-
-function playKnifeHit(pos=null){
-  if(!tsInit())return;
-  const a=TS.ctx,now=a.currentTime;
-  const o=a.createOscillator(),g=a.createGain();
-  o.type='sawtooth';o.frequency.setValueAtTime(210,now);o.frequency.exponentialRampToValueAtTime(55,now+.12);
-  g.gain.setValueAtTime(.28,now);g.gain.exponentialRampToValueAtTime(.001,now+.13);
-  o.connect(g);out(g,a,pos,.2,.9);o.start(now);o.stop(now+.14);
-}
-
-function playKnifeWall(pos=null){
-  if(!tsInit())return;
-  const a=TS.ctx,now=a.currentTime;
-  [1850,2640,3420].forEach((freq,idx)=>{
-    const o=a.createOscillator(),g=a.createGain();
-    o.type='triangle';o.frequency.setValueAtTime(freq,now);o.frequency.exponentialRampToValueAtTime(freq*.78,now+.09);
-    g.gain.setValueAtTime(.11/(idx+1),now);g.gain.exponentialRampToValueAtTime(.001,now+.1);
-    o.connect(g);out(g,a,pos,.25,.85);o.start(now);o.stop(now+.11);
-  });
-}
-
-function playWhiz(pan=0){
-  if(!tsInit())return;
-  const a=TS.ctx,now=a.currentTime;
-  const ns=a.createBufferSource();ns.buffer=TS.nb;
-  const bp=a.createBiquadFilter();bp.type='bandpass';bp.Q.value=4.5;
-  bp.frequency.setValueAtTime(2200,now);bp.frequency.exponentialRampToValueAtTime(680,now+.14);
-  const g=a.createGain();g.gain.setValueAtTime(.22,now);g.gain.exponentialRampToValueAtTime(.001,now+.15);
-  ns.connect(bp);bp.connect(g);
-  if(a.createStereoPanner){
-    const sp=a.createStereoPanner();sp.pan.value=Math.max(-1,Math.min(1,pan));
-    g.connect(sp);sp.connect(TS.bus);
-  }else g.connect(TS.bus);
-  ns.start(now);ns.stop(now+.16);
-}
-
-SX.shot=playGunshot;
-SX.step=playStep;
-SX.jump=playJump;
-SX.land=playLand;
-SX.hit=playHit;
-SX.kill=playKill;
-SX.hurt=playHurt;
-SX.reload=playReload;
-SX.knifeSwing=playKnifeSwing;
-SX.knifeHit=playKnifeHit;
-SX.whiz=playWhiz;
-window.knifeWallSnd=playKnifeWall;
-})();
 
 let lastFrameTime=performance.now();
 function loop(now){
